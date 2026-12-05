@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>AgentSync — DevFest 2026 Team AFK</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0B1826;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+h1,h2,h3,p,ul{margin:0}
+#nav{position:fixed;right:16px;bottom:12px;color:#8FA3B8;font:16px 'JetBrains Mono',monospace;z-index:9}
+:root {
+  --black: #141210;
+  --dark-2: #232019;
+  --dark-3: #2E2A23;
+  --white: #F3EFE8;
+  --surface: #FBF9F5;
+  --ink: #1C1A17;
+  --muted: #6F6A62;
+  --muted-dark: #A9A299;
+  --hair: #D9D2C7;
+  --hair-dark: #3D3831;
+  --blue: #0A66C2;
+  --blue-dark: #4DA3FF;
+  --blue-soft: #E6EEF7;
+  --orange: #BF4800;
+  --orange-soft: #FFF1E6;
+  --red: #D70015;
+  --green: #1C7A3A;
+}
+
+body {
+  font-family: 'Pretendard Variable', 'Noto Sans KR', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ink);
+}
+
+section {
+  padding: 128px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  counter-increment: page;
+}
+section.dark { background: var(--black); color: var(--white); }
+section.footer { padding: 128px 128px 160px; }
+
+h1 { font-size: 120px; font-weight: 700; line-height: 1.02; letter-spacing: -4px; }
+h2 { font-size: 72px; font-weight: 700; line-height: 1.08; letter-spacing: -2.5px; color: var(--ink); }
+section.dark h2 { color: var(--white); }
+h3 { font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -0.5px; }
+p { font-size: 28px; line-height: 1.45; }
+.lead { font-size: 40px; line-height: 1.3; letter-spacing: -1px; font-weight: 400; color: var(--muted); }
+section.dark .lead { color: var(--muted-dark); }
+.small { font-size: 24px; line-height: 1.45; color: var(--muted); }
+section.dark .small { color: var(--muted-dark); }
+.eyebrow { font-size: 24px; font-weight: 700; color: var(--blue); letter-spacing: 0; }
+section.dark .eyebrow { color: var(--blue-dark); }
+.mono { font-family: 'JetBrains Mono', 'SF Mono', 'Courier New', monospace; }
+.accent-text { color: var(--blue); }
+section.dark .accent-text { color: var(--blue-dark); }
+
+ul { font-size: 28px; line-height: 1.5; padding-left: 36px; }
+li { margin: 8px 0; }
+
+.row { display: flex; gap: 24px; }
+.col { display: flex; flex-direction: column; gap: 16px; }
+.grow { flex: 1; }
+.spacer { flex: 1; }
+
+.card {
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.card .title { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.5px; }
+.card .body { font-size: 24px; line-height: 1.45; color: var(--muted); }
+section.dark .card { background: var(--dark-2); }
+section.dark .card .title { color: var(--white); }
+section.dark .card .body { color: var(--muted-dark); }
+.card.tint { background: var(--blue-soft); }
+section.dark .card.tint { background: #1E2E42; }
+
+.code {
+  font-family: 'JetBrains Mono', 'SF Mono', 'Courier New', monospace;
+  font-size: 28px;
+  line-height: 1.5;
+  background: var(--dark-2);
+  color: var(--white);
+  border-radius: 24px;
+  padding: 36px 40px;
+}
+section.dark .code { background: var(--dark-2); }
+.code .dim { color: var(--muted-dark); }
+.code .hl { color: var(--blue-dark); font-weight: 600; }
+
+.step {
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+section.dark .step { background: var(--dark-2); }
+.step .n { font-size: 48px; font-weight: 700; color: var(--blue); letter-spacing: -2px; line-height: 1; }
+section.dark .step .n { color: var(--blue-dark); }
+.step .t { font-size: 28px; font-weight: 700; color: var(--ink); line-height: 1.25; letter-spacing: -0.5px; }
+section.dark .step .t { color: var(--white); }
+.step .d { font-size: 24px; color: var(--muted); line-height: 1.4; }
+section.dark .step .d { color: var(--muted-dark); }
+.step.human { background: var(--blue-soft); }
+section.dark .step.human { background: #1E2E42; }
+.step-arrow { width: 28px; height: 18px; background: var(--hair); align-self: center; }
+section.dark .step-arrow { background: var(--hair-dark); }
+
+.pill { display: inline-block; font-size: 24px; font-weight: 700; padding: 6px 16px; border-radius: 999px; line-height: 1.3; }
+.pill.teal { background: var(--blue-soft); color: var(--blue); }
+.pill.warn { background: var(--orange-soft); color: var(--orange); }
+.pill.gray { background: #E6E1D8; color: var(--muted); }
+.pill.ok { background: #E6F4EA; color: var(--green); }
+section.dark .pill.teal { background: #1E2E42; color: var(--blue-dark); }
+
+table { font-size: 26px; line-height: 1.4; width: 100%; }
+th { background: var(--surface); color: var(--muted); text-align: left; font-weight: 700; padding: 16px 20px; }
+td { padding: 18px 20px; }
+tr.alt { background: var(--surface); }
+section.dark th { background: var(--dark-2); color: var(--muted-dark); }
+section.dark tr.alt { background: var(--dark-2); }
+
+.big { font-size: 160px; font-weight: 700; line-height: 1; letter-spacing: -6px; }
+.footer-band {
+  position: absolute; left: 128px; bottom: 64px; width: 1664px;
+  display: flex; justify-content: space-between;
+  font-size: 24px; color: var(--muted);
+}
+section.dark .footer-band { color: var(--muted-dark); }
+
+.stage { animation: rise 500ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 110ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;margin:0;display:none}
+section.active{display:flex}
+.stage{animation:none}
+section.active .stage{animation:rise 400ms ease-out both;animation-delay:calc(var(--i) * 120ms)}
+.step-arrow{background:none;color:#526174;font-size:28px;display:flex;align-items:center;justify-content:center;width:40px;height:auto}
+section.dark .step-arrow{color:#B8C7D6}
+</style></head><body>
+<div id="stage">
+<section id="cover" class="dark footer" data-transition="fade">
+<p class="eyebrow">GDG DevFest 2026 · Team 34 AFK</p>
+<div class="spacer"></div>
+<h1 style="font-size:168px; letter-spacing:-7px">AgentSync</h1>
+<p class="lead" style="font-size:48px; letter-spacing:-1.5px; max-width:1500px">Git은 코드를 동기화합니다.<br><span style="color:#F3EFE8">AgentSync는 의도를 동기화합니다.</span></p>
+<div class="spacer"></div>
+<div class="footer-band"><p class="mono" style="font-size:24px">github.com/GDG-2026-Devfest-AFK-team34</p><p style="font-size:24px">2026. 12. 05</p></div>
+
+</section>
+<section id="problem" data-transition="fade">
+<p class="eyebrow">문제</p>
+<h2>Git 충돌은 0건.<br>그런데 연결하면 깨집니다.</h2>
+<div class="row" style="align-items:stretch; gap:24px">
+<div class="col grow" style="gap:12px">
+<p class="small">프런트 담당의 AI</p>
+<div class="code"><span class="dim">// ProfileCard.tsx</span><br>const label = user.<span class="hl">name</span>;</div>
+</div>
+<div class="col grow" style="gap:12px">
+<p class="small">백엔드 담당의 AI · 같은 시간</p>
+<div class="code"><span class="dim">// user.read</span><br>return { id, <span class="hl">fullName</span> };</div>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="lead">서로 다른 파일을 고쳤으니 PR은 둘 다 초록색입니다. 응답 필드 <span class="mono" style="color:var(--ink)">name</span>이 사라졌다는 사실은 통합 직후에야 드러납니다.</p>
+
+</section>
+<section id="cost" data-transition="fade">
+<p class="eyebrow">문제</p>
+<h2>변경 하나에, 사람이 다섯 번 움직입니다.</h2>
+<div class="row" style="align-items:stretch; gap:20px">
+<div class="step stage" style="--i:0"><p class="n">1</p><p class="t">설명</p><p class="d">무엇을 왜 바꿨는지 씁니다</p></div>
+<div class="step stage" style="--i:1"><p class="n">2</p><p class="t">탐색</p><p class="d">누가, 어떤 작업이 영향받는지 찾습니다</p></div>
+<div class="step stage" style="--i:2"><p class="n">3</p><p class="t">동의</p><p class="d">새 규약에 동의했는지 확인합니다</p></div>
+<div class="step stage" style="--i:3"><p class="n">4</p><p class="t">반영</p><p class="d">실제로 고쳤다고 보고했는지 확인합니다</p></div>
+<div class="step stage" style="--i:4"><p class="n">5</p><p class="t">확정</p><p class="d">보고를 검토하고 공동 규약을 확정합니다</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead">AgentSync가 맡는 것은 이 <span style="color:var(--ink)">변경 조율 작업</span>입니다.<br>메신저도, 저장소도, 에이전트 실행기도 대체하지 않습니다.</p>
+
+</section>
+<section id="flow" class="dark" data-transition="fade">
+<p class="eyebrow">해결</p>
+<h2>제안부터 활성화까지,<br>한 흐름으로 추적합니다.</h2>
+<div class="row" style="align-items:stretch; gap:16px">
+<div class="step stage" style="--i:0"><p class="n">1</p><p class="t">변경 제안</p><p class="d">에이전트 또는 사람</p></div>
+<div class="step-arrow">▶</div>
+<div class="step stage" style="--i:1"><p class="n">2</p><p class="t">영향 분석</p><p class="d">구조 diff · AI · 근거 검증</p></div>
+<div class="step-arrow">▶</div>
+<div class="step human stage" style="--i:2"><p class="n">3</p><p class="t">검토 · 승인</p><p class="d">사람 — 후보 버전과 받은편지함 생성</p></div>
+<div class="step-arrow">▶</div>
+<div class="step stage" style="--i:3"><p class="n">4</p><p class="t">반영 · 보고</p><p class="d">에이전트 — MCP로 조회·응답</p></div>
+<div class="step-arrow">▶</div>
+<div class="step human stage" style="--i:4"><p class="n">5</p><p class="t">확인 · 활성화</p><p class="d">사람 — 공유 규약 포인터 전환</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead">파란 단계는 사람만 할 수 있습니다. 에이전트는 자기 승인 권한을 만들 수 없습니다.<br>웹과 MCP는 같은 서비스 함수를 호출하므로 두 경로의 기능이 다르지 않습니다.</p>
+
+</section>
+<section id="demo" data-transition="fade">
+<p class="eyebrow">시연 · 심사자가 직접 누르는 3단계</p>
+<h2>로그인 없이, 클릭 세 번으로 실제 결과가 남습니다</h2>
+<table>
+<tr><th style="width:9%">단계</th><th style="width:34%">심사자가 하는 동작</th><th style="width:57%">확인되는 실제 결과</th></tr>
+<tr class="alt"><td class="mono">1</td><td>첫 화면의 <b>“예시 프로젝트로 체험”</b> 클릭</td><td>브라우저별 격리된 프로젝트, 활성 규약 v1(읽기 전용)과 편집 가능한 제안 초안, 등록된 5개 작업</td></tr>
+<tr><td class="mono">2</td><td><b>“변경 영향 분석”</b> 클릭</td><td>구조 diff + 실제 AI 의미 분석 + 서버가 검증한 원문 인용, 자료 부족 항목 표시</td></tr>
+<tr class="alt"><td class="mono">3</td><td><b>“검토한 대상에게 변경 요청 등록”</b> 클릭</td><td>DB에 승인·불변 후보 버전·받은편지함 항목 생성. 활성 규약 v1은 그대로 유지</td></tr>
+</table>
+<div class="row">
+<div class="card grow"><p class="title">예시 시나리오 A</p><p class="body"><span class="mono">user.read</span> 응답의 <span class="mono">name → fullName</span>입니다. Frontend·Backend·Testing 3개 작업이 직접 영향, Auth는 등록 범위 내 연관 미발견, Export는 자료 부족으로 판정됩니다.</p></div>
+<div class="card grow"><p class="title">예시 시나리오 B</p><p class="body"><span class="mono">amount</span> 단위를 원 → 천 원으로 바꿉니다. 필드명·타입은 그대로입니다. “필드명 비교만 하는 프로그램인가?”라는 질문에 답하기 위한 의미 변경 케이스입니다.</p></div>
+</div>
+
+</section>
+<section id="engine" data-transition="fade">
+<p class="eyebrow">어떻게 · 영향 분석 엔진</p>
+<h2>결정적 diff, AI 해석, 그리고 서버의 사후 검증</h2>
+<div class="row" style="align-items:stretch">
+<div class="step stage" style="--i:0"><p class="n" style="font-size:24px; letter-spacing:0">01 · 코드</p><p class="t">구조 비교</p><p class="d">필드 제거·타입 변경·required 변경은 결정적 코드로 계산합니다. 추가·삭제가 함께 있어도 rename을 자동 확정하지 않습니다.</p></div>
+<div class="step-arrow">▶</div>
+<div class="step stage" style="--i:1"><p class="n" style="font-size:24px; letter-spacing:0">02 · AI (Gemini)</p><p class="t">의미·관련성 해석</p><p class="d">등록된 작업 설명과 코드 조각에서 관련성·수정 이유·확인 질문을 구조화 출력으로 받습니다. DB 트랜잭션 밖에서 호출합니다.</p></div>
+<div class="step-arrow">▶</div>
+<div class="step stage" style="--i:2"><p class="n" style="font-size:24px; letter-spacing:0">03 · 서버</p><p class="t">근거 검증</p><p class="d">모든 taskId가 정확히 한 번씩, sourceId·인용문·줄 범위·해시가 원문과 일치하는지 검사합니다. 불일치는 분석 실패입니다.</p></div>
+</div>
+<div class="col" style="gap:12px">
+<p class="small">판정은 4단계입니다. “전체 영향 없음”이라는 전역 단정은 화면에 쓰지 않습니다.</p>
+<div class="row" style="gap:16px">
+<div class="card grow" style="padding:24px 28px"><p class="pill teal">affected</p><p class="body">수정 영향 확인. 등록 참조와 구조 변경 또는 검증된 코드 근거가 직접 연결됩니다.</p></div>
+<div class="card grow" style="padding:24px 28px"><p class="pill warn">possible</p><p class="body">영향 가능성. 의미상 관련은 있으나 추가 확인이 필요합니다.</p></div>
+<div class="card grow" style="padding:24px 28px"><p class="pill warn">unknown</p><p class="body">자료 부족. 선언·코드·설명이 없어 판단할 수 없습니다. 기본 수신 대상에 포함합니다.</p></div>
+<div class="card grow" style="padding:24px 28px"><p class="pill gray">no_evidence</p><p class="body">등록 정보에서 연관 미발견. 제공 범위 한정 결과이지 저장소 전체 안전 판정이 아닙니다.</p></div>
+</div>
+</div>
+
+</section>
+<section id="honesty" class="dark" data-transition="fade">
+<p class="eyebrow">설계 원칙</p>
+<h2>화면은 서버 상태를<br>추측하지 않습니다.</h2>
+<div class="row" style="align-items:stretch; gap:24px">
+<div class="card grow stage" style="--i:0"><p style="font-size:56px; font-weight:700; letter-spacing:-2px; line-height:1.1">승인 <span class="accent-text">≠</span> 활성화</p><p class="body">승인은 후보 버전과 받은편지함을 만듭니다. 활성 규약은 사람이 필수 보고를 모두 확인한 뒤에만 바뀝니다.</p></div>
+<div class="card grow stage" style="--i:1"><p style="font-size:56px; font-weight:700; letter-spacing:-2px; line-height:1.1">생성 <span class="accent-text">≠</span> 읽음</p><p class="body">조회만으로는 상태가 바뀌지 않습니다. 에이전트가 명시적으로 확인해야 <span class="mono">acknowledged</span>가 됩니다.</p></div>
+<div class="card grow stage" style="--i:2"><p style="font-size:56px; font-weight:700; letter-spacing:-2px; line-height:1.1">보고 <span class="accent-text">≠</span> 확인</p><p class="body"><span class="mono">reported</span>는 에이전트의 주장, <span class="mono">confirmed</span>는 사람이 그 보고 해시를 검토한 기록입니다.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead">쓰지 않는 말 — “전체 영향 없음”, “모든 에이전트 안전”, “100% 호환”, “정확도 XX%”.</p>
+
+</section>
+<section id="arch" class="dark" data-transition="fade">
+<p class="eyebrow">어떻게 · 아키텍처</p>
+<h2>웹과 MCP는 같은 서비스 함수를 호출합니다</h2>
+<div class="row" style="align-items:stretch; gap:24px">
+<div class="col" style="width:420px; gap:24px">
+<div class="card stage" style="--i:0"><p class="title">웹 대시보드</p><p class="body">Next.js App Router<br>REST <span class="mono">/api/v1/*</span></p></div>
+<div class="card stage" style="--i:1"><p class="title">코딩 에이전트</p><p class="body">Claude Code · Antigravity 등<br>원격 MCP <span class="mono">/api/mcp</span></p></div>
+</div>
+<div class="step-arrow">▶</div>
+<div class="col" style="width:460px; gap:24px; justify-content:center">
+<div class="card tint stage" style="--i:2"><p class="title">AuthContext</p><p class="body">세션 쿠키 또는 Bearer 토큰 해시에서 projectId·role을 서버가 확정합니다. 본문의 projectId는 믿지 않습니다.</p></div>
+<div class="card tint stage" style="--i:3"><p class="title">공통 도메인 서비스</p><p class="body">propose · analyze · approve · inbox · report · activate. 트랜잭션·잠금 순서를 한 곳에서만 구현합니다.</p></div>
+</div>
+<div class="step-arrow">▶</div>
+<div class="col" style="width:420px; gap:24px">
+<div class="card stage" style="--i:4"><p class="title">Supabase PostgreSQL</p><p class="body">프로젝트·규약·버전·변경·분석·수신자·감사 이벤트. 모듈 전역 변수에 상태를 두지 않습니다.</p></div>
+<div class="card stage" style="--i:5"><p class="title">영향 분석 파이프라인</p><p class="body">구조 diff → Gemini 구조화 출력 → 인용·해시 검증. 모델 호출은 트랜잭션 밖입니다.</p></div>
+</div>
+</div>
+<div class="row" style="gap:16px">
+<p class="pill teal">Next.js + TypeScript</p><p class="pill teal">Zod</p><p class="pill teal">Google GenAI SDK</p><p class="pill teal">mcp-handler</p><p class="pill teal">Vitest + Playwright</p><p class="pill teal">Vercel</p>
+</div>
+
+</section>
+<section id="mcp" data-transition="fade">
+<p class="eyebrow">어떻게 · MCP 인터페이스</p>
+<h2 style="font-size:56px">에이전트는 도구를 호출하고, 사람의 권한은 노출하지 않습니다.</h2>
+<div class="row" style="align-items:stretch">
+<div class="col grow" style="gap:12px">
+<h3 style="color:var(--muted)">에이전트 MCP 도구</h3>
+<table style="font-size:24px">
+<tr><th style="width:38%">도구</th><th>의미</th></tr>
+<tr class="alt"><td class="mono">register_agent</td><td>역할·소유 경로·키워드를 등록합니다</td></tr>
+<tr><td class="mono">get_context</td><td>활성 규약·승인된 후보·작업 스냅샷을 읽습니다</td></tr>
+<tr class="alt"><td class="mono">register_task</td><td>자기 작업과 규약 참조·코드 조각을 등록합니다</td></tr>
+<tr><td class="mono">propose_change</td><td>활성 규약 기준으로 변경을 제안합니다</td></tr>
+<tr class="alt"><td class="mono">get_inbox</td><td>자기 수신 요청을 조회합니다. 조회만으로 확인 처리되지 않습니다</td></tr>
+<tr><td class="mono">respond_to_change</td><td>acknowledge · start · block · resume</td></tr>
+<tr class="alt"><td class="mono">report_completion</td><td>반영 보고를 올립니다 (reported)</td></tr>
+</table>
+</div>
+<div class="col" style="width:560px; gap:12px">
+<div class="card" style="padding:24px 28px"><p class="title" style="color:var(--red)">MCP로 노출하지 않는 6개</p><p class="body mono">approve · reject · cancel<br>confirm · request-changes · activate</p><p class="body">사람 전용입니다. 에이전트가 자기 승인 권한을 만들어내면 안 됩니다.</p></div>
+<div class="card" style="padding:24px 28px"><p class="title">격리</p><p class="body">프로젝트 A 토큰으로 B 리소스에 접근하면 존재를 숨기는 일관된 404를 돌려줍니다. 에이전트는 자기 수신자 항목만 응답할 수 있습니다.</p></div>
+<div class="card" style="padding:24px 28px"><p class="title">연결 원칙</p><p class="body">서버는 알림을 저장하지만, 실행 중이지 않은 클라이언트를 깨우지 않습니다. 에이전트가 명시적 호출로 가져갑니다.</p></div>
+</div>
+</div>
+
+</section>
+<section id="team" data-transition="fade">
+<p class="eyebrow">팀 · 5인 × 5 에이전트</p>
+<h2>저희도 AgentSync가 전제하는 방식으로 개발했습니다</h2>
+<p class="lead">각자 별도 브랜치·worktree에서 자기 코딩 에이전트를 실행했습니다. 공용 타입·migration·package.json은 Lead가 통합했습니다.</p>
+<div class="row" style="align-items:stretch; gap:20px">
+<div class="step stage" style="--i:0"><p class="n" style="font-size:24px; letter-spacing:0">Lead</p><p class="t">타입 · DB · 통합 · 배포</p><p class="d">공용 타입, 서비스, 트랜잭션, 첫 배포</p></div>
+<div class="step stage" style="--i:1"><p class="n" style="font-size:24px; letter-spacing:0">Frontend</p><p class="t">입력 · 분석 · 승인 화면</p><p class="d">3단계 시연 경로, 모바일, 오류 표시</p></div>
+<div class="step stage" style="--i:2"><p class="n" style="font-size:24px; letter-spacing:0">AI</p><p class="t">구조 diff · 모델 · 근거 검증</p><p class="d">출력 스키마, 인용 검증, 실패 처리</p></div>
+<div class="step stage" style="--i:3"><p class="n" style="font-size:24px; letter-spacing:0">MCP</p><p class="t">인증 · 도구 · 클라이언트</p><p class="d">AuthContext, 도구 어댑터, 두 클라이언트 smoke test</p></div>
+<div class="step stage" style="--i:4"><p class="n" style="font-size:24px; letter-spacing:0">QA / Eval</p><p class="t">fixture · 검증 · 관찰</p><p class="d">정답 fixture, 경합·권한 테스트, 외부 사용자 관찰</p></div>
+</div>
+<div class="card tint">
+<p class="title">같은 문제를 직접 겪었습니다</p>
+<p class="body">제품이 완성되기 전에는 GitHub 이슈·PR로 계약 변경을 전달했습니다. “ImpactFinding 필드를 바꾸면 Lead·Frontend·MCP가 영향받는다”를 사람이 메시지로 적어 보내는 일이 바로 AgentSync가 대신하려는 작업입니다.</p>
+</div>
+
+</section>
+<section id="scope" data-transition="fade">
+<p class="eyebrow">범위</p>
+<h2>이번 MVP가 하는 것과 하지 않는 것</h2>
+<div class="row" style="align-items:stretch">
+<div class="card grow">
+<p class="title" style="color:var(--green)">합니다</p>
+<ul style="font-size:26px">
+<li>등록된 작업·규약 참조·코드 조각 범위의 실제 AI 분석</li>
+<li>작은 <span class="mono">ContractDocument</span> 형식의 구조 diff</li>
+<li>사람의 승인으로 불변 후보 버전과 DB 받은편지함 생성</li>
+<li>에이전트의 명시적 확인·보고, 사람의 확인·활성화</li>
+<li>프로젝트·에이전트 범위의 권한 격리와 멱등성</li>
+<li>가입·설치 없는 격리된 웹 체험</li>
+</ul>
+</div>
+<div class="card grow">
+<p class="title" style="color:var(--red)">하지 않습니다</p>
+<ul style="font-size:26px">
+<li>전체 저장소 자동 인덱싱과 완전한 호출 그래프</li>
+<li>모든 언어의 의미적 충돌 탐지</li>
+<li>코딩 에이전트 자동 실행·깨우기</li>
+<li>서버에서 임의 코드·셸 실행</li>
+<li>자동 Git 병합·실서비스 배포</li>
+<li>완전한 OpenAPI·<span class="mono">$ref</span> 지원, Slack·GitHub App 발송</li>
+</ul>
+</div>
+</div>
+<p class="lead">완료한 기능과 미완료 기능을 구별해 발표합니다. 실행하지 않은 테스트는 실행하지 않았다고 적습니다. 측정하지 않은 생산성 수치는 만들지 않습니다.</p>
+
+</section>
+<section id="closing" class="dark footer" data-transition="fade">
+<p class="eyebrow">마무리</p>
+<h2 style="font-size:88px; letter-spacing:-3.5px">개인의 AI가 만든 변경을,<br>팀 전체가 놓치지 않게 합니다.</h2>
+<div class="spacer"></div>
+<div class="row" style="gap:24px">
+<div class="card grow"><p class="title">기획대로 동작</p><p class="body">배포된 URL에서 3단계를 직접 실행. 결과는 DB에 남습니다.</p></div>
+<div class="card grow"><p class="title">사용자 범위</p><p class="body">3–6인 팀에서 시작해 1–2인 멀티 에이전트 빌더로 확장합니다.</p></div>
+<div class="card grow"><p class="title">결과 신뢰성</p><p class="body">원문 인용, 확인 질문, 보고와 확인의 분리.</p></div>
+<div class="card grow"><p class="title">확산 경로</p><p class="body">개발 동아리·소규모 팀부터. 외부 참가자 3명 비교 관찰을 기록합니다.</p></div>
+</div>
+<div class="footer-band"><p class="mono" style="font-size:24px">github.com/GDG-2026-Devfest-AFK-team34</p><p style="font-size:24px">감사합니다</p></div>
+
+</section>
+</div>
+<div id="nav"></div>
+<script>
+const s=[...document.querySelectorAll('section')];let i=0;
+function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((x,k)=>x.classList.toggle('active',k===i));history.replaceState(null,'','#'+(i+1));document.getElementById('nav').textContent=(i+1)+' / '+s.length;}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform='translate(-50%,-50%) scale('+k+')';}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();go(i+1);}if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1);}if(e.key==='Home')go(0);if(e.key==='End')go(s.length-1);if(e.key==='f'&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();});
+addEventListener('click',e=>{go(e.clientX>innerWidth/2?i+1:i-1)});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
